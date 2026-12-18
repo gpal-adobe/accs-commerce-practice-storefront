@@ -1,0 +1,21 @@
+{
+  "definitions": [
+    {
+      "title": "Section",
+      "id": "section",
+      "filter": "section",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div></div>"
+        }
+      }
+    }
+  ],
+  "models": [],
+  "filters": [
+    {
+      "id": "section",
+      "components": ["reassurance-panel"]
+    }
+  ]
+}

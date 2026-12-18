@@ -1,0 +1,58 @@
+{
+  "groups": [
+    {
+      "title": "Lab Components",
+      "id": "lab-components",
+      "components": [
+        {
+          "title": "Section",
+          "id": "section",
+          "filter": "section",
+          "plugins": {
+            "da": {
+              "unsafeHTML": "<div></div>"
+            }
+          }
+        },
+        {
+          "title": "Reassurance Panel",
+          "id": "reassurance-panel",
+          "filter": "reassurance-panel",
+          "plugins": {
+            "da": {
+              "name": "reassurance-panel",
+              "rows": 3,
+              "columns": 3
+            }
+          }
+        },
+        {
+          "title": "Reassurance Item",
+          "id": "reassurance-panel-item",
+          "model": "reassurance-panel-item",
+          "plugins": {
+            "da": {
+              "name": "reassurance-panel-item",
+              "rows": 1,
+              "columns": 3,
+              "fields": [
+                {
+                  "name": "image",
+                  "selector": "div:nth-child(1) img[src]"
+                },
+                {
+                  "name": "heading",
+                  "selector": "div:nth-child(2)"
+                },
+                {
+                  "name": "text",
+                  "selector": "div:nth-child(3)"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

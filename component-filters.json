@@ -1,0 +1,14 @@
+[
+  {
+    "id": "section",
+    "components": [
+      "reassurance-panel"
+    ]
+  },
+  {
+    "id": "reassurance-panel",
+    "components": [
+      "reassurance-panel-item"
+    ]
+  }
+]

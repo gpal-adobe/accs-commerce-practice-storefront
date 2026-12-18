@@ -11,7 +11,7 @@ module.exports = {
     requireConfigFile: false,
   },
   rules: {
-    'import/extensions': ['error', { js: 'always' }], // require js file extensions in imports
+    'import/extensions': ['error', { js: 'always', mjs: 'always' }], // require ESM file extensions in imports
     'import/prefer-default-export': 'off', // allow named exports for single exports
     'import/no-cycle': 'off', // allow circular dependencies for browser code
     'import/no-relative-packages': 'off', // allow relative imports for browser code

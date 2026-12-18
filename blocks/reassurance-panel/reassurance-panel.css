@@ -1,0 +1,55 @@
+.reassurance-panel > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-medium);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reassurance-panel > ul > li {
+  padding: var(--spacing-medium);
+  border: 1px solid var(--color-neutral-300);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.reassurance-panel .reassurance-panel-image {
+  width: 64px;
+  height: 64px;
+  margin-inline: auto;
+}
+
+.reassurance-panel .reassurance-panel-image p,
+.reassurance-panel .reassurance-panel-image picture {
+  display: block;
+  margin: 0;
+}
+
+.reassurance-panel .reassurance-panel-image img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.reassurance-panel .reassurance-panel-heading {
+  margin-top: var(--spacing-small);
+  font-weight: 700;
+}
+
+.reassurance-panel .reassurance-panel-heading > *,
+.reassurance-panel .reassurance-panel-text > * {
+  margin: 0;
+  font: inherit;
+}
+
+.reassurance-panel .reassurance-panel-text {
+  margin-top: var(--spacing-xsmall);
+}
+
+@media (min-width: 900px) {
+  .reassurance-panel > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
