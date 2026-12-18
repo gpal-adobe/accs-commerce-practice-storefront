@@ -117,6 +117,44 @@ This gate is not a consent management platform (CMP). The query parameter is a t
 
 Boilerplate's consent gate does not automatically integrate with Adobe Commerce Cookie Restriction Mode or manage `mg_dnt`. These are separate mechanisms and do not automatically control Boilerplate's custom local-history storage. See the [block's integration guidance](blocks/product-recommendations/README.md#cmp-and-commerce-cookie-restrictions) for the distinction and implementation responsibilities.
 
+## Experimentation
+
+The official [AEM Experimentation plugin](https://github.com/adobe/aem-experimentation)
+is vendored from upstream `main` under `plugins/experimentation` using a squashed
+Git subtree. Its upstream license and notices are retained. Update it deliberately:
+
+```sh
+git subtree pull --squash --prefix plugins/experimentation https://github.com/adobe/aem-experimentation.git main
+```
+
+`scripts/experiment-loader.js` follows the upstream loader pattern. Eager execution
+is gated on experimentation metadata; the simulation UI loads lazily only outside
+the configured production host. `scripts/scripts.js` sets that host to
+`main--accs-commerce-practice-storefront--gpal-adobe.aem.live` and leaves audiences
+empty. Set the real production hostname before promoting to a custom domain.
+
+The preview-only Sidekick entry is in `tools/sidekick/config.json`. Sites using
+unified configuration also need that entry merged into their existing stored
+`sidekick.plugins` array through the authenticated AEM Admin API. Preserve all
+existing plugins and editor settings; publishing content is a separate operation.
+
+Lab 8 code is developed on `agent/lab8`, independently of `agent/lab7` and `main`.
+Keep experiment control metadata and challenger pages in preview until their
+launch is explicitly approved. Draft start/end dates do not schedule publication.
+The lab's challenger discount wording is demonstration copy, not a configured
+Commerce promotion.
+
+Validate the project-owned loader and existing code with:
+
+```sh
+node --experimental-vm-modules --test --experimental-test-coverage test/scripts/experiment-loader.test.js
+npm run lint
+```
+
+These tests cover metadata gates, the empty-configuration handshake, production
+simulation exclusion, preview loading, and explicitly logged failures. They do
+not replace browser checks of Sidekick, authored variants, or experiment setup.
+
 ## Changelog
 
 Major changes to this boilerplate are described and documented as part of pull requests and tracked via the `changelog` tag. This log documents changes to the canonical starting point — not upgrades that forked implementations must apply. Review it if you are considering pulling specific upstream changes into your fork:
