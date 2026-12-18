@@ -190,7 +190,7 @@ export default async function decorate(block) {
       undo: undo === 'true',
       slots: {
         Heading: (ctx) => mountDeliveryEstimate(ctx),
-        EmptyCart: (ctx) => mountDeliveryEstimate(ctx, 0),
+        EmptyCart: hideHeading === 'true' ? (ctx) => mountDeliveryEstimate(ctx, 0) : undefined,
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');

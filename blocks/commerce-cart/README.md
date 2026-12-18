@@ -48,6 +48,9 @@ The existing `CartSummaryList` is extended through its `Heading` and `EmptyCart`
 slots. The estimate is built once per slot mount and updated through `ctx.onChange`.
 The installed cart 3.4.1 source supplies `count` to the Heading slot; it does not
 supply a cart model as `ctx.data`. EmptyCart has no cart-specific context.
+Heading is also rendered for an empty cart, so EmptyCart is used only when
+`hide-heading` is enabled, avoiding duplicate messages. Hiding the heading also
+hides its populated-cart estimate.
 Both slot names are verified by the `@dropins/ai-tools` MCP `list_slots` tool and
 the [Cart slot reference](https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/slots/).
 
