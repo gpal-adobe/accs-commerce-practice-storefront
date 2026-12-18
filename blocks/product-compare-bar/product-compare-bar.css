@@ -1,0 +1,65 @@
+.block.product-compare-bar.product-compare-bar--empty {
+    display: none;
+}
+
+html.has-compare-bar {
+    scroll-padding-bottom: 6rem;
+}
+
+html.has-compare-bar body {
+    padding-bottom: 6rem;
+}
+
+.block.product-compare-bar .product-compare-bar__strip {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-small);
+    padding: var(--spacing-xsmall) var(--spacing-medium);
+    background-color: var(--color-neutral-50);
+    border-top: 1px solid var(--color-neutral-300);
+    box-shadow: 0 -2px 8px rgb(0 0 0 / 10%);
+}
+
+.block.product-compare-bar .product-compare-bar__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.block.product-compare-bar .product-compare-bar__item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xsmall);
+}
+
+.block.product-compare-bar .product-compare-bar__item img {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: var(--shape-border-radius-1);
+}
+
+.block.product-compare-bar .product-compare-bar__remove {
+    margin: 0;
+    padding: 0 var(--spacing-xsmall);
+    border: 0;
+    background: none;
+    color: var(--color-neutral-700);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.block.product-compare-bar .product-compare-bar__compare {
+    margin: 0;
+}

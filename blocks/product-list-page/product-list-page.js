@@ -29,6 +29,18 @@ export default async function decorate(block) {
   const config = readBlockConfig(block);
   const pageSize = parseInt(config.pagesize, 10) || 9;
 
+  // This dollar amount must match whatever actually enforces order approval in Commerce.
+  // Nothing here keeps the two in sync: update both together.
+  const authoredThreshold = parseFloat(String(config['approval-threshold'] ?? '').replace(/[^0-9.]/g, ''));
+  const approvalThreshold = Number.isFinite(authoredThreshold) && authoredThreshold > 0
+    ? authoredThreshold
+    : 500;
+  const formattedThreshold = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: Number.isInteger(approvalThreshold) ? 0 : 2,
+  }).format(approvalThreshold);
+
   const fragment = document.createRange().createContextualFragment(`
     <div class="search__wrapper">
       <div class="search__result-info" role="status" aria-live="polite"></div>
@@ -187,7 +199,32 @@ export default async function decorate(block) {
           })($wishlistToggle);
           actionsWrapper.appendChild(addToCartBtn);
           actionsWrapper.appendChild($wishlistToggle);
+
+          // Announce the selection on the shared Event Bus; any compare bar on the page can listen.
+          const $compare = document.createElement('div');
+          $compare.className = 'product-discovery-product-actions__compare';
+          UI.render(Button, {
+            children: 'Add to compare',
+            variant: 'tertiary',
+            size: 'medium',
+            onClick: () => {
+              events.emit('compare/products', {
+                sku: ctx.product.sku,
+                name: ctx.product.name,
+                image: ctx.product.images?.[0]?.url,
+              });
+            },
+          })($compare);
+          actionsWrapper.appendChild($compare);
+
           ctx.replaceWith(actionsWrapper);
+        },
+        Header: (ctx) => {
+          const disclaimer = document.createElement('div');
+          disclaimer.className = 'approval-disclaimer';
+          disclaimer.setAttribute('role', 'note');
+          disclaimer.textContent = `Orders over ${formattedThreshold} are reviewed and manually approved before they ship.`;
+          ctx.appendChild(disclaimer);
         },
       },
     })($productList),

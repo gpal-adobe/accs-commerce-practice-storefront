@@ -35,3 +35,16 @@
     padding: 40px 32px;
   }
 }
+
+.hero.dark picture {
+  background-color: var(--color-neutral-900);
+}
+
+/* The demo hero image is an opaque photo, so darken it directly as well */
+.hero.dark img {
+  filter: brightness(0.4);
+}
+
+.hero.dark p {
+  color: var(--color-neutral-50);
+}
