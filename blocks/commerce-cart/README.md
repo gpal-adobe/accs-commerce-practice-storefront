@@ -42,6 +42,29 @@ No localStorage keys are used by this block. -->
 
 ## Behavior Patterns
 
+### Lab 7 Demo Delivery Estimate
+
+The existing `CartSummaryList` is extended through its `Heading` and `EmptyCart`
+slots. The estimate is built once per slot mount and updated through `ctx.onChange`.
+The installed cart 3.4.1 source supplies `count` to the Heading slot; it does not
+supply a cart model as `ctx.data`. EmptyCart has no cart-specific context.
+Both slot names are verified by the `@dropins/ai-tools` MCP `list_slots` tool and
+the [Cart slot reference](https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/slots/).
+
+This is a labelled **demo**, not a fulfillment-service promise. A populated cart
+shows a range three to five business days from today in the shopper's local time,
+excluding weekends but not holidays. An empty cart prompts shoppers to add items.
+Quantity changes update the item count without rebuilding the message. The slot
+reserves vertical space at mount, and the estimate is a polite live region.
+The extension does not change initializers, dependencies, shipping methods,
+checkout, or order placement.
+
+Run focused date-rule and slot lifecycle tests from the repository root:
+
+```sh
+node --test test/blocks/commerce-cart/delivery-estimate.test.js
+```
+
 ### Page Context Detection
 
 - **Empty Cart**: When cart has no items, shows empty cart message with start shopping CTA

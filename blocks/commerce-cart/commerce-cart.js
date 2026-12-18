@@ -27,6 +27,7 @@ import { publishShoppingCartViewEvent } from '@dropins/storefront-cart/api.js';
 // Modal and Mini PDP
 import createMiniPDP from '../../scripts/components/commerce-mini-pdp/commerce-mini-pdp.js';
 import createModal from '../modal/modal.js';
+import { mountDeliveryEstimate } from './delivery-estimate.js';
 
 // Initializers
 import '../../scripts/initializers/cart.js';
@@ -188,6 +189,8 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        Heading: (ctx) => mountDeliveryEstimate(ctx),
+        EmptyCart: (ctx) => mountDeliveryEstimate(ctx, 0),
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');

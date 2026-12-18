@@ -11,6 +11,22 @@
   display: none;
 }
 
+.commerce-cart .cart__delivery-estimate {
+  box-sizing: border-box;
+  min-height: 10rem;
+  padding: var(--spacing-small) 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.commerce-cart .cart__delivery-estimate p {
+  margin: 0;
+}
+
+.commerce-cart .cart__delivery-estimate p + p {
+  margin-top: var(--spacing-xsmall);
+}
+
 .cart__wrapper {
   display: flex;
   flex-direction: column;
