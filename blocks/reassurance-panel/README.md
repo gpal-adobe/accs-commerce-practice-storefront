@@ -52,6 +52,20 @@ Do not switch the site's default editor or publish the demo to live merely
 to test this branch. Compiled models and preserved anchors alone do not prove
 that an authenticated editor can edit and save; record that check separately.
 
+### Lab verification status
+
+The branch preview renders three items at mobile and desktop widths. The
+deployed JavaScript, CSS, and three model outputs match the local files exactly.
+An authenticated request to the UE content URL returns HTTP 200, the
+`reassurance-panel` component, and Image/Heading/Text instrumentation for all
+three items. The UE service also injects its editor scripts automatically.
+
+The signed-in Universal Editor UI currently reports **Couldn't connect to
+the page**. Interactive field editing and saving remain unverified; this is
+not a passing Step 9 editor check. An unauthenticated HTTP 401 is expected
+for that content endpoint and does not establish missing permissions.
+No site editor flags, permissions, or mesh CORS settings were changed.
+
 ## Validation
 
 ```sh
